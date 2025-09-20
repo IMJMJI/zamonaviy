@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zamonaviy Kompyuterlar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 5px #fff, 0 0 10px #fff; }
+            to { text-shadow: 0 0 10px #fff, 0 0 20px #fff; }
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: slideInUp 1s ease-out;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            animation: slideInUp 1s ease-out 0.3s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            animation: slideInUp 1s ease-out 0.6s both;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.6);
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 5rem 0;
+            background: white;
+            margin: 2rem 0;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+            border-radius: 2px;
+        }
+
+        /* Computer Cards */
+        .computer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .computer-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .computer-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s ease;
+            opacity: 0;
+        }
+
+        .computer-card:hover::before {
+            animation: shine 0.6s ease-in-out;
+        }
+
+        @keyframes shine {
+            0% {
+                transform: rotate(45deg) translateX(-100%);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: rotate(45deg) translateX(100%);
+                opacity: 0;
+            }
+        }
+
+        .computer-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .computer-image {
+            width: 100%;
+            height: 200px;
+            background: #ddd;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .computer-image::after {
+            content: "Rasm joylashtiriladi";
+            position: absolute;
+            color: #666;
+            font-size: 0.9rem;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .computer-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .computer-card p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .features {
+            list-style: none;
+            text-align: left;
+        }
+
+        .features li {
+            padding: 0.3rem 0;
+            color: #555;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+
+        /* Specifications Table */
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .specs-table th,
+        .specs-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .specs-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: bold;
+        }
+
+        .specs-table tr:hover {
+            background: #f8f9ff;
+            transform: scale(1.01);
+            transition: all 0.3s ease;
+        }
+
+        /* Floating Elements */
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .shape-1 { top: 20%; left: 10%; width: 60px; height: 60px; animation-delay: 0s; }
+        .shape-2 { top: 60%; right: 10%; width: 80px; height: 80px; animation-delay: 2s; }
+        .shape-3 { bottom: 30%; left: 20%; width: 40px; height: 40px; animation-delay: 4s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 2rem;
+            width: 80%;
+            max-width: 600px;
+            border-radius: 20px;
+            position: relative;
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        /* Footer */
+        .footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .computer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                width: 95%;
+                margin: 10% auto;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b6b, #ff8e53);
+            border-radius: 4px;
+            animation: progress 2s ease-in-out;
+        }
+
+        @keyframes progress {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Shapes -->
+    <div class="floating-shape shape-1"></div>
+    <div class="floating-shape shape-2"></div>
+    <div class="floating-shape shape-3"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <a href="#" class="logo">💻 CompuWorld</a>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Bosh sahifa</a></li>
+                <li><a href="#types" class="nav-link">Turları</a></li>
+                <li><a href="#specs" class="nav-link">Xarakteristika</a></li>
+                <li><a href="#usage" class="nav-link">Qo'llanilishi</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Zamonaviy Kompyuterlar</h1>
+            <p>Texnologiyaning eng so'nggi yutuqlari va innovatsiyalari</p>
+            <a href="#types" class="cta-button">Batafsil o'rganish</a>
+        </div>
+    </section>
+
+    <!-- Computer Types Section -->
+    <section class="section" id="types">
+        <div class="container">
+            <h2 class="section-title">Kompyuter Turları</h2>
+            <div class="computer-grid">
+                <!-- Desktop Computer -->
+                <div class="computer-card" onclick="showModal('desktop')">
+                    <div class="computer-image">🖥️</div>
+                    <h3>Desktop Kompyuterlar</h3>
+                    <p>Yuqori unumdorlik va kengaytirilishi mumkin bo'lgan stol ustidagi kompyuterlar</p>
+                    <ul class="features">
+                        <li>Yuqori unumdorlik</li>
+                        <li>Yaxshi sovutish tizimi</li>
+                        <li>Kengaytirish imkoniyati</li>
+                        <li>Arzon narx</li>
+                    </ul>
+                </div>
+
+                <!-- Laptop -->
+                <div class="computer-card" onclick="showModal('laptop')">
+                    <div class="computer-image">💻</div>
+                    <h3>Noutbuklar</h3>
+                    <p>Mobil va qulaylik uchun mo'ljallangan portativ kompyuterlar</p>
+                    <ul class="features">
+                        <li>Mobillik va portativlik</li>
+                        <li>Batareya bilan ishlaydi</li>
+                        <li>Ixcham dizayn</li>
+                        <li>Wi-Fi va Bluetooth</li>
+                    </ul>
+                </div>
+
+                <!-- Tablet -->
+                <div class="computer-card" onclick="showModal('tablet')">
+                    <div class="computer-image">📱</div>
+                    <h3>Planshetlar</h3>
+                    <p>Sensorli ekran va mobil operatsion tizimga ega yengil qurilmalar</p>
+                    <ul class="features">
+                        <li>Sensorli interfeys</li>
+                        <li>Yengil va nozik</li>
+                        <li>Uzoq batareya muddati</li>
+                        <li>Media va o'qish uchun qulay</li>
+                    </ul>
+                </div>
+
+                <!-- Gaming PC -->
+                <div class="computer-card" onclick="showModal('gaming')">
+                    <div class="computer-image">🎮</div>
+                    <h3>Gaming Kompyuterlar</h3>
+                    <p>O'yinlar va grafik ishlar uchun maxsus optimallashtirilgan</p>
+                    <ul class="features">
+                        <li>Yuqori grafik karta</li>
+                        <li>Tez protsessor</li>
+                        <li>Ko'p operativ xotira</li>
+                        <li>RGB yoritish</li>
+                    </ul>
+                </div>
+
+                <!-- Workstation -->
+                <div class="computer-card" onclick="showModal('workstation')">
+                    <div class="computer-image">⚙️</div>
+                    <h3>Workstation</h3>
+                    <p>Professional ishlar va murakkab hisob-kitoblar uchun</p>
+                    <ul class="features">
+                        <li>Professional protsessorlar</li>
+                        <li>ECC xotira</li>
+                        <li>Yuqori ishonchlilik</li>
+                        <li>Sertifikatlangan dasturlar</li>
+                    </ul>
+                </div>
+
+                <!-- Server -->
+                <div class="computer-card" onclick="showModal('server')">
+                    <div class="computer-image">🏢</div>
+                    <h3>Serverlar</h3>
+                    <p>Ma'lumotlarni saqlash va tarmoq xizmatlarini taqdim etish uchun</p>
+                    <ul class="features">
+                        <li>24/7 ishlay oladi</li>
+                        <li>Yuqori xavfsizlik</li>
+                        <li>Markaziy boshqaruv</li>
+                        <li>Katta xotira hajmi</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specifications Section -->
+    <section class="section" id="specs">
+        <div class="container">
+            <h2 class="section-title">Texnik Xarakteristikalar</h2>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 90%;"></div>
+            </div>
+            <table class="specs-table">
+                <thead>
+                    <tr>
+                        <th>Kompyuter Turi</th>
+                        <th>Protsessor</th>
+                        <th>RAM</th>
+                        <th>Xotira</th>
+                        <th>Grafik</th>
+                        <th>Narx Oralig'i</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Desktop</td>
+                        <td>Intel Core i5-i9, AMD Ryzen 5-9</td>
+                        <td>8-128 GB</td>
+                        <td>256GB SSD - 4TB HDD</td>
+                        <td>GTX/RTX seriya</td>
+                        <td>$400-$3000+</td>
+                    </tr>
+                    <tr>
+                        <td>Noutbuk</td>
+                        <td>Intel Core i3-i7, AMD Ryzen 3-7</td>
+                        <td>4-32 GB</td>
+                        <td>128GB-1TB SSD</td>
+                        <td>Integrated/Diskret</td>
+                        <td>$300-$2500</td>
+                    </tr>
+                    <tr>
+                        <td>Planshet</td>
+                        <td>ARM-asosli chiplar</td>
+                        <td>2-16 GB</td>
+                        <td>32GB-1TB</td>
+                        <td>Integrated</td>
+                        <td>$100-$1200</td>
+                    </tr>
+                    <tr>
+                        <td>Gaming PC</td>
+                        <td>Intel Core i7-i9, AMD Ryzen 7-9</td>
+                        <td>16-64 GB</td>
+                        <td>500GB-2TB SSD</td>
+                        <td>RTX 3060-4090</td>
+                        <td>$800-$5000+</td>
+                    </tr>
+                    <tr>
+                        <td>Workstation</td>
+                        <td>Xeon, Threadripper Pro</td>
+                        <td>32-256 GB ECC</td>
+                        <td>1TB+ SSD</td>
+                        <td>Quadro/FirePro</td>
+                        <td>$1500-$10000+</td>
+                    </tr>
+                    <tr>
+                        <td>Server</td>
+                        <td>Xeon, EPYC</td>
+                        <td>64-1024 GB ECC</td>
+                        <td>Multi-TB Storage</td>
+                        <td>Basic/None</td>
+                        <td>$1000-$50000+</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Usage Section -->
+    <section class="section" id="usage">
+        <div class="container">
+            <h2 class="section-title">Qo'llanish Sohalari</h2>
+            <div class="computer-grid">
+                <div class="computer-card">
+                    <div class="computer-image">🏢</div>
+                    <h3>Biznes va Ofis</h3>
+                    <p>Hujjatlar bilan ishlash, hisobot tayyorlash, prezentatsiyalar, email va internet</p>
+                </div>
+                <div class="computer-card">
+                    <div class="computer-image">🎓</div>
+                    <h3>Ta'lim</h3>
+                    <p>Online darslar, tadqiqot ishlari, loyihalar, virtual laboratoriyalar</p>
+                </div>
+                <div class="computer-card">
+                    <div class="computer-image">🎨</div>
+                    <h3>Kreativ Ishlar</h3>
+                    <p>Grafik dizayn, video montaj, 3D modellashtirish, musiqa yaratish</p>
+                </div>
+                <div class="computer-card">
+                    <div class="computer-image">⚕️</div>
+                    <h3>Tibbiyot</h3>
+                    <p>Tibbiy tasvirlarni qayta ishlash, bemor ma'lumotlari, telemedicina</p>
+                </div>
+                <div class="computer-card">
+                    <div class="computer-image">🔬</div>
+                    <h3>Ilm-fan</h3>
+                    <p>Murakkab hisob-kitoblar, simulyatsiyalar, ma'lumotlarni tahlil qilish</p>
+                </div>
+                <div class="computer-card">
+                    <div class="computer-image">🏠</div>
+                    <h3>Uy Sharoitida</h3>
+                    <p>O'yin-kulgi, media, ijtimoiy tarmoqlar, onlayn xaridlar</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">Kompyuter haqida</h2>
+            <div id="modalBody">
+                <!-- Modal content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Zamonaviy Kompyuterlar. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Header background on scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+                header.style.backdropFilter = 'blur(20px)';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.1)';
+                header.style.backdropFilter = 'blur(10px)';
+            }
+        });
+
+        // Modal functionality
+        const modal = document.getElementById('modal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalBody = document.getElementById('modalBody');
+        const closeModal = document.querySelector('.close');
+
+        const computerData = {
+            desktop: {
+                title: "Desktop Kompyuterlar",
+                content: `
+                    <h3>🖥️ Desktop Kompyuterlar</h3>
+                    <p><strong>Rasm joyi:</strong> Desktop kompyuterining rasmi shu yerga joylashtiriladi (1200x600 piksel, JPG yoki PNG format)</p>
+                    <div style="height: 200px; background: #f0f0f0; border-radius: 10px; margin: 1rem 0; display: flex; align-items: center; justify-content: center; border: 2px dashed #ccc;">
+                        <span style="color: #666;">Desktop kompyuter rasmi</span>
+                    </div>
+                    <h4>Asosiy Xususiyatlari:</h4>
+                    <ul>
+                        <li>Kuchli protsessor va ko'p yadroli tizim</li>
+                        <li>Katta hajmdagi operativ xotira (8-128 GB)</li>
+                        <li>Yuqori sifatli grafik kartalar</li>
+                        <li>Ko'plab kirish/chiqish portlari</li>
+                        <li>Oson kengaytirish imkoniyati</li>
+                    </ul>
+                    <h4>Afzalliklari:</h4>
+                    <ul>
+                        <li>Yuqori ish unumdorligi</li>
+                        <li>Nisbatan arzon narx</li>
+                        <li>Yaxshi sovutish tizimi</li>
+                        <li>Kengaytirish imkoniyatlari</li>
+                    </ul>
+                `
+            },
+            laptop: {
+                title: "Noutbuklar",
+                content: `
+                    <h3>💻 Noutbuklar</h3>
+                    <p><strong>Rasm joyi:</strong> Noutbukning rasmi shu yerga joylashtiriladi (1200x600 piksel, JPG yoki PNG format)</p>
+                    <div style="height: 200px; background: #f0f0f0; border-radius: 10px; margin: 1rem 0; display: flex; align-items: center; justify-content: center; border: 2px dashed #ccc;">
+                        <span style="color: #666;">Noutbuk rasmi</span>
+                    </div>
+                    <h4>Asosiy Xususiyatlari:</h4>
+                    <ul>
+                        <li>Portativ dizayn</li>
+                        <li>Ichki batareya (6-15 soat)</li>
+                        <li>Wi-Fi va Bluetooth ulanishi</li>
+                        <li>Kamera va mikrofon</li>
+                        <li>Yengil vazn (1-3 kg)</li>
+                    </ul>
+                    <h4>Qo'llanilishi:</h4>
+                    <ul>
+                        <li>Biznes va ishchi uchrashuvlar</li>
+                        <li>Ta'lim va o'qish</li>
+                        <li>Sayohat va mobil ish</li>
+                        <li>Prezentatsiyalar</li>
+                    </ul>
+                `
+            },
+            tablet: {
+                title: "Planshetlar",
+                content: `
+                    <h3>📱 Planshetlar</h3>
+                    <p><strong>Rasm joyi:</strong> Planshetning rasmi shu yerga joylashtiriladi (1200x600 piksel, JPG yoki PNG format)</p>
+                    <div style="height: 200px; background: #f0f0f0; border-radius: 10px; margin: 1rem 0; display: flex; align-items: center; justify-content: center; border: 2px dashed #ccc;">
+                        <span style="color: #666;">Planshet rasmi</span>
+                    </div>
+                    <h4>Asosiy Xususiyatlari:</h4>
+                    <ul>
+                        <li>Sensorli ekran interfeysi</li>
+                        <li>Yengil va nozik korpus</li>
+                        <li>Mobil operatsion tizim</li>
+                        <li>Kamera va mikrofon</li>
+                        <li>Uzun batareya muddati</li>
+                    </ul>
+                    <h4>Qo'llanilishi:</h4>
+                    <ul>
+                        <li>Kitob o'qish va media</li>
+                        <li>O'yinlar va dasturlar</li>
+                        <li>Ijtimoiy tarmoqlar</li>
+                        <li>Rasm va video ko'rish</li>
+                        <li>Online kurslar</li>
+                    </ul>
+                `
+            },
+            gaming: {
+                title: "Gaming Kompyuterlar",
+                content: `
+                    <h3>🎮 Gaming Kompyuterlar</h3>
+                    <p><strong>Rasm joyi:</strong> Gaming kompyuterining rasmi shu yerga joylashtiriladi (1200x600 piksel, JPG yoki PNG format)</p>
+                    <div style="height: 200px; background: #f0f0f0; border-radius: 10px; margin: 1rem 0; display: flex; align-items: center; justify-content: center; border: 2px dashed #ccc;">
+                        <span style="color: #666;">Gaming kompyuter rasmi</span>
+                    </div>
+                    <h4>Asosiy Xususiyatlari:</h4>
+                    <ul>
+                        <li>Yuqori sifatli grafik karta (RTX/GTX)</li>
+                        <li>Ko'p yadroli protsessor</li>
+                        <li>16-64 GB operativ xotira</li>
+                        <li>SSD xotira tez yuklash uchun</li>
+                        <li>RGB yoritish va shisha panel</li>
+                        <li>Yuqori yangilanish tezligi monitor</li>
+                    </ul>
+                    <h4>Qo'llanilishi:</h4>
+                    <ul>
+                        <li>Zamonaviy o'yinlar (4K, 120+ FPS)</li>
+                        <li>VR (Virtual Reality) o'yinlar</li>
+                        <li>Strim va video montaj</li>
+                        <li>3D rendering va animatsiya</li>
+                        <li>Kriptovalyuta mining</li>
+                    </ul>
+                `
+            },
+            workstation: {
+                title: "Workstation Kompyuterlar",
+                content: `
+                    <h3>⚙️ Workstation Kompyuterlar</h3>
+                    <p><strong>Rasm joyi:</strong> Workstation kompyuterining rasmi shu yerga joylashtiriladi (1200x600 piksel, JPG yoki PNG format)</p>
+                    <div style="height: 200px; background: #f0f0f0; border-radius: 10px; margin: 1rem 0; display: flex; align-items: center; justify-content: center; border: 2px dashed #ccc;">
+                        <span style="color: #666;">Workstation kompyuter rasmi</span>
+                    </div>
+                    <h4>Asosiy Xususiyatlari:</h4>
+                    <ul>
+                        <li>Professional protsessorlar (Xeon, Threadripper)</li>
+                        <li>ECC (Error-Correcting Code) xotira</li>
+                        <li>Professional grafik kartalar (Quadro, FirePro)</li>
+                        <li>Yuqori ishonchlilik va barqarorlik</li>
+                        <li>Sertifikatlangan drayverlari</li>
+                    </ul>
+                    <h4>Qo'llanilishi:</h4>
+                    <ul>
+                        <li>CAD va muhandislik dasturlari</li>
+                        <li>3D modellashtirish va animatsiya</li>
+                        <li>Video va audio professional montaj</li>
+                        <li>Ilmiy hisob-kitoblar</li>
+                        <li>Tibbiy tasvir qayta ishlash</li>
+                    </ul>
+                `
+            },
+            server: {
+                title: "Server Kompyuterlar",
+                content: `
+                    <h3>🏢 Server Kompyuterlar</h3>
+                    <p><strong>Rasm joyi:</strong> Server kompyuterining rasmi shu yerga joylashtiriladi (1200x600 piksel, JPG yoki PNG format)</p>
+                    <div style="height: 200px; background: #f0f0f0; border-radius: 10px; margin: 1rem 0; display: flex; align-items: center; justify-content: center; border: 2px dashed #ccc;">
+                        <span style="color: #666;">Server kompyuter rasmi</span>
+                    </div>
+                    <h4>Asosiy Xususiyatlari:</h4>
+                    <ul>
+                        <li>24/7 uzluksiz ishlash</li>
+                        <li>Ko'plab protsessor (2-8 ta)</li>
+                        <li>Katta hajmdagi xotira (64GB-1TB+)</li>
+                        <li>RAID xotira konfiguratsiyasi</li>
+                        <li>Tarmoq kartalar va portlar</li>
+                        <li>Masofaviy boshqaruv imkoniyatlari</li>
+                    </ul>
+                    <h4>Qo'llanilishi:</h4>
+                    <ul>
+                        <li>Veb-saytlar va dasturlarni hosting</li>
+                        <li>Ma'lumotlar bazasini boshqarish</li>
+                        <li>Fayl va media serverlar</li>
+                        <li>Email va messaging xizmatlari</li>
+                        <li>Virtual mashinalar (Virtualization)</li>
+                        <li>Bulutli xizmatlar (Cloud Services)</li>
+                    </ul>
+                `
+            }
+        };
+
+        function showModal(type) {
+            const data = computerData[type];
+            modalTitle.textContent = data.title;
+            modalBody.innerHTML = data.content;
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        closeModal.addEventListener('click', function() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+
+        window.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Animate cards on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.computer-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(50px)';
+                card.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
+                observer.observe(card);
+            });
+
+            // Animate table rows
+            const tableRows = document.querySelectorAll('.specs-table tbody tr');
+            tableRows.forEach((row, index) => {
+                row.style.opacity = '0';
+                row.style.transform = 'translateX(-50px)';
+                row.style.transition = `opacity 0.5s ease ${index * 0.1}s, transform 0.5s ease ${index * 0.1}s`;
+                observer.observe(row);
+            });
+        });
+
+        // Add click effect to cards
+        document.querySelectorAll('.computer-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                // Create ripple effect
+                const ripple = document.createElement('span');
+                const rect = card.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.style.position = 'absolute';
+                ripple.style.borderRadius = '50%';
+                ripple.style.background = 'rgba(255, 255, 255, 0.6)';
+                ripple.style.transform = 'scale(0)';
+                ripple.style.animation = 'ripple 0.6s linear';
+                ripple.style.pointerEvents = 'none';
+                
+                card.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+
+        // Add ripple animation CSS
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(2);
+                    opacity: 0;
+                }
+            }
+            .computer-card {
+                position: relative;
+                overflow: hidden;
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Add parallax effect to floating shapes
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const parallax1 = document.querySelector('.shape-1');
+            const parallax2 = document.querySelector('.shape-2');
+            const parallax3 = document.querySelector('.shape-3');
+            
+            if (parallax1) parallax1.style.transform = `translateY(${scrolled * 0.2}px)`;
+            if (parallax2) parallax2.style.transform = `translateY(${scrolled * -0.2}px)`;
+            if (parallax3) parallax3.style.transform = `translateY(${scrolled * 0.1}px)`;
+        });
+
+        // Add loading animation when page loads
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.transition = 'opacity 0.5s ease';
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+
+        // Add typing effect to hero title
+        function typeEffect(element, text, speed = 100) {
+            element.innerHTML = '';
+            let i = 0;
+            const timer = setInterval(() => {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                } else {
+                    clearInterval(timer);
+                }
+            }, speed);
+        }
+
+        // Mobile menu toggle
+        function createMobileMenu() {
+            const nav = document.querySelector('.nav');
+            const menuToggle = document.createElement('div');
+            menuToggle.classList.add('mobile-menu-toggle');
+            menuToggle.innerHTML = '☰';
+            menuToggle.style.cssText = `
+                display: none;
+                color: white;
+                font-size: 1.5rem;
+                cursor: pointer;
+                @media (max-width: 768px) {
+                    display: block;
+                }
+            `;
+            
+            nav.appendChild(menuToggle);
+            
+            menuToggle.addEventListener('click', function() {
+                const navMenu = document.querySelector('.nav-menu');
+                navMenu.style.display = navMenu.style.display === 'block' ? 'none' : 'block';
+            });
+        }
+
+        // Initialize mobile menu
+        createMobileMenu();
+
+        console.log('🚀 Zamonaviy Kompyuterlar sahifasi yuklandi!');
+    </script>
+</body>
+</html>
